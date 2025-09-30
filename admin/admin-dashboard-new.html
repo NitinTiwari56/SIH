@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEHAT - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-dashboard-new.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="header-content">
+            <!-- Logo Section -->
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <img src="../assets/finallogo.png" alt="SEHAT Logo">
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">SEHAT</span>
+                    <span class="logo-subtitle">Admin Portal</span>
+                </div>
+            </div>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search system, users, reports...">
+                </div>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <!-- Language Selector -->
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select>
+                        <option value="en" selected>English</option>
+                        <option value="hi">हिन्दी</option>
+                        <option value="ml">മലയാളം</option>
+                        <option value="bn">বাংলা</option>
+                    </select>
+                </div>
+
+                <!-- Notifications -->
+                <div class="notification-badge" id="notificationTrigger">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge-count" id="notificationCount">8</span>
+                </div>
+
+                <!-- User Profile -->
+                <div class="user-profile" id="userProfileTrigger">
+                    <div class="profile-avatar">
+                        <img src="../assets/hospital_img.jpg" alt="Admin">
+                    </div>
+                    <div class="profile-info">
+                        <span class="profile-name">System Administrator</span>
+                        <span class="profile-role">Admin</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <!-- Dashboard -->
+                <div class="nav-section">
+                    <div class="nav-item active" data-page="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </div>
+                </div>
+
+                <!-- System Management -->
+                <div class="nav-section">
+                    <div class="nav-header">SYSTEM MANAGEMENT</div>
+                    <div class="nav-item" data-page="system-overview">
+                        <i class="fas fa-chart-line"></i>
+                        <span>System Overview</span>
+                    </div>
+                    <div class="nav-item" data-page="user-management">
+                        <i class="fas fa-users-cog"></i>
+                        <span>User Management</span>
+                    </div>
+                    <div class="nav-item" data-page="system-settings">
+                        <i class="fas fa-cog"></i>
+                        <span>System Settings</span>
+                    </div>
+                </div>
+
+                <!-- Health Centers -->
+                <div class="nav-section">
+                    <div class="nav-header">HEALTH CENTERS</div>
+                    <div class="nav-item" data-page="health-centers">
+                        <i class="fas fa-hospital"></i>
+                        <span>All Health Centers</span>
+                    </div>
+                    <div class="nav-item" data-page="center-reports">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Center Reports</span>
+                    </div>
+                    <div class="nav-item" data-page="center-performance">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Performance Metrics</span>
+                    </div>
+                </div>
+
+                <!-- Migrant Workers -->
+                <div class="nav-section">
+                    <div class="nav-header">MIGRANT WORKERS</div>
+                    <div class="nav-item" data-page="worker-statistics">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Worker Statistics</span>
+                    </div>
+                    <div class="nav-item" data-page="worker-reports">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Worker Reports</span>
+                    </div>
+                    <div class="nav-item" data-page="health-screening">
+                        <i class="fas fa-stethoscope"></i>
+                        <span>Health Screening</span>
+                    </div>
+                </div>
+
+                <!-- Reports & Analytics -->
+                <div class="nav-section">
+                    <div class="nav-header">REPORTS & ANALYTICS</div>
+                    <div class="nav-item" data-page="comprehensive-reports">
+                        <i class="fas fa-file-medical"></i>
+                        <span>Comprehensive Reports</span>
+                    </div>
+                    <div class="nav-item" data-page="data-analytics">
+                        <i class="fas fa-analytics"></i>
+                        <span>Data Analytics</span>
+                    </div>
+                    <div class="nav-item" data-page="export-data">
+                        <i class="fas fa-download"></i>
+                        <span>Export Data</span>
+                    </div>
+                </div>
+
+                <!-- Administration -->
+                <div class="nav-section">
+                    <div class="nav-header">ADMINISTRATION</div>
+                    <div class="nav-item" data-page="audit-logs">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Audit Logs</span>
+                    </div>
+                    <div class="nav-item" data-page="backup-restore">
+                        <i class="fas fa-database"></i>
+                        <span>Backup & Restore</span>
+                    </div>
+                    <div class="nav-item" data-page="logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div class="page-content active" id="dashboard-page">
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h1>System <span class="highlight">Administration</span> Dashboard</h1>
+                            <p>Comprehensive management system for Kerala's migrant worker healthcare program</p>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="hero-icon">
+                                <img src="../assets/hospital_img.jpg" alt="Hospital Building" class="hospital-image" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="stat-number">89</div>
+                            <div class="stat-label">Health Centers</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="stat-number">12,456</div>
+                            <div class="stat-label">Registered Workers</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="stat-number">78.5%</div>
+                            <div class="stat-label">Vaccination Coverage</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">89</div>
+                            <div class="stat-label">Active Health Centers</div>
+                            <div class="stat-change positive">+3 this month</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">12,456</div>
+                            <div class="stat-label">Total Workers</div>
+                            <div class="stat-change positive">+156 this week</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">8,234</div>
+                            <div class="stat-label">Health Screenings</div>
+                            <div class="stat-change positive">+89 today</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shield-virus"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">78.5%</div>
+                            <div class="stat-label">Vaccination Rate</div>
+                            <div class="stat-change positive">+2.1% this month</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Widgets -->
+                <div class="dashboard-widgets">
+                    <div class="widget-row">
+                        <div class="widget-card large">
+                            <div class="widget-header">
+                                <h3>System Overview</h3>
+                                <div class="widget-actions">
+                                    <button class="btn btn-sm btn-outline">View Details</button>
+                                </div>
+                            </div>
+                            <div class="widget-content">
+                                <div class="overview-stats">
+                                    <div class="overview-item">
+                                        <span class="label">System Uptime</span>
+                                        <span class="value">99.8%</span>
+                                    </div>
+                                    <div class="overview-item">
+                                        <span class="label">Active Users</span>
+                                        <span class="value">156</span>
+                                    </div>
+                                    <div class="overview-item">
+                                        <span class="label">Data Storage</span>
+                                        <span class="value">2.4 TB</span>
+                                    </div>
+                                    <div class="overview-item">
+                                        <span class="label">Last Backup</span>
+                                        <span class="value">2 hours ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="widget-card">
+                            <div class="widget-header">
+                                <h3>Recent Activities</h3>
+                            </div>
+                            <div class="widget-content">
+                                <div class="activity-list">
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-user-plus"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">New Health Center Added</div>
+                                            <div class="activity-time">2 minutes ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-file-medical"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">Health Report Generated</div>
+                                            <div class="activity-time">15 minutes ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-users"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">25 Workers Registered</div>
+                                            <div class="activity-time">1 hour ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget-row">
+                        <div class="widget-card">
+                            <div class="widget-header">
+                                <h3>Health Center Status</h3>
+                            </div>
+                            <div class="widget-content">
+                                <div class="status-list">
+                                    <div class="status-item">
+                                        <div class="status-indicator online"></div>
+                                        <span class="status-name">Kochi Health Center</span>
+                                        <span class="status-value">Online</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <div class="status-indicator online"></div>
+                                        <span class="status-name">Thrissur Health Center</span>
+                                        <span class="status-value">Online</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <div class="status-indicator warning"></div>
+                                        <span class="status-name">Kozhikode Health Center</span>
+                                        <span class="status-value">Maintenance</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="widget-card">
+                            <div class="widget-header">
+                                <h3>Quick Actions</h3>
+                            </div>
+                            <div class="widget-content">
+                                <div class="action-buttons">
+                                    <button class="action-btn">
+                                        <i class="fas fa-plus"></i>
+                                        <span>Add Health Center</span>
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="fas fa-file-export"></i>
+                                        <span>Generate Report</span>
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="fas fa-download"></i>
+                                        <span>Export Data</span>
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="fas fa-cog"></i>
+                                        <span>System Settings</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Pages (Hidden by default) -->
+            <div class="page-content" id="system-overview-page">
+                <div class="page-header">
+                    <h2>System Overview</h2>
+                    <p>Monitor system performance and health metrics</p>
+                </div>
+                <div class="page-content-body">
+                    <div class="overview-grid">
+                        <div class="overview-card">
+                            <div class="card-header">
+                                <h3>System Performance</h3>
+                                <span class="status-indicator online"></span>
+                            </div>
+                            <div class="card-content">
+                                <div class="metric">
+                                    <span class="metric-label">CPU Usage</span>
+                                    <span class="metric-value">45%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Memory Usage</span>
+                                    <span class="metric-value">2.1 GB / 8 GB</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Disk Usage</span>
+                                    <span class="metric-value">156 GB / 500 GB</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Network I/O</span>
+                                    <span class="metric-value">125 MB/s</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overview-card">
+                            <div class="card-header">
+                                <h3>Database Status</h3>
+                                <span class="status-indicator online"></span>
+                            </div>
+                            <div class="card-content">
+                                <div class="metric">
+                                    <span class="metric-label">Active Connections</span>
+                                    <span class="metric-value">23</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Query Response Time</span>
+                                    <span class="metric-value">45ms</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Database Size</span>
+                                    <span class="metric-value">2.4 TB</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Last Backup</span>
+                                    <span class="metric-value">2 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overview-card">
+                            <div class="card-header">
+                                <h3>System Uptime</h3>
+                                <span class="status-indicator online"></span>
+                            </div>
+                            <div class="card-content">
+                                <div class="uptime-display">
+                                    <div class="uptime-value">99.8%</div>
+                                    <div class="uptime-period">Last 30 days</div>
+                                </div>
+                                <div class="uptime-details">
+                                    <div class="detail-item">
+                                        <span>Current Uptime</span>
+                                        <span>15 days, 4 hours</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span>Last Downtime</span>
+                                        <span>Dec 1, 2024 (2 min)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-content" id="user-management-page">
+                <div class="page-header">
+                    <h2>User Management</h2>
+                    <p>Manage system users and permissions</p>
+                </div>
+                <div class="page-content-body">
+                    <div class="user-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">156</div>
+                            <div class="stat-label">Total Users</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">89</div>
+                            <div class="stat-label">Active Today</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">New This Week</div>
+                        </div>
+                    </div>
+
+                    <div class="user-table-container">
+                        <div class="table-header">
+                            <h3>System Users</h3>
+                            <button class="btn btn-primary">Add User</button>
+                        </div>
+                        <table class="user-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Last Login</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Dr. Sarah Johnson</td>
+                                    <td>sarah.johnson@sehat.gov</td>
+                                    <td>System Admin</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>2 hours ago</td>
+                                    <td><button class="btn btn-sm btn-outline">Edit</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Dr. Rajesh Kumar</td>
+                                    <td>rajesh.kumar@sehat.gov</td>
+                                    <td>Health Center Admin</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>1 day ago</td>
+                                    <td><button class="btn btn-sm btn-outline">Edit</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Nurse Priya Sharma</td>
+                                    <td>priya.sharma@sehat.gov</td>
+                                    <td>Medical Staff</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>3 hours ago</td>
+                                    <td><button class="btn btn-sm btn-outline">Edit</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Dr. Michael Chen</td>
+                                    <td>michael.chen@sehat.gov</td>
+                                    <td>Health Center Admin</td>
+                                    <td><span class="status-badge inactive">Inactive</span></td>
+                                    <td>1 week ago</td>
+                                    <td><button class="btn btn-sm btn-outline">Edit</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-content" id="system-settings-page">
+                <div class="page-header">
+                    <h2>System Settings</h2>
+                    <p>Configure system parameters and preferences</p>
+                </div>
+                <div class="page-content-body">
+                    <p>System settings content will be implemented here...</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="health-centers-page">
+                <div class="page-header">
+                    <h2>Health Centers</h2>
+                    <p>Manage all health centers in the system</p>
+                </div>
+                <div class="page-content-body">
+                    <div class="centers-grid">
+                        <div class="center-card">
+                            <div class="center-header">
+                                <h3>Kochi Health Center</h3>
+                                <span class="status-indicator online"></span>
+                            </div>
+                            <div class="center-info">
+                                <div class="info-item">
+                                    <span class="label">Location:</span>
+                                    <span class="value">Kochi, Kerala</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Staff:</span>
+                                    <span class="value">25 Medical Staff</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Patients Today:</span>
+                                    <span class="value">156</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Last Updated:</span>
+                                    <span class="value">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="center-actions">
+                                <button class="btn btn-sm btn-outline">View Details</button>
+                                <button class="btn btn-sm btn-primary">Edit</button>
+                            </div>
+                        </div>
+
+                        <div class="center-card">
+                            <div class="center-header">
+                                <h3>Thrissur Health Center</h3>
+                                <span class="status-indicator online"></span>
+                            </div>
+                            <div class="center-info">
+                                <div class="info-item">
+                                    <span class="label">Location:</span>
+                                    <span class="value">Thrissur, Kerala</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Staff:</span>
+                                    <span class="value">18 Medical Staff</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Patients Today:</span>
+                                    <span class="value">89</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Last Updated:</span>
+                                    <span class="value">1 hour ago</span>
+                                </div>
+                            </div>
+                            <div class="center-actions">
+                                <button class="btn btn-sm btn-outline">View Details</button>
+                                <button class="btn btn-sm btn-primary">Edit</button>
+                            </div>
+                        </div>
+
+                        <div class="center-card">
+                            <div class="center-header">
+                                <h3>Kozhikode Health Center</h3>
+                                <span class="status-indicator warning"></span>
+                            </div>
+                            <div class="center-info">
+                                <div class="info-item">
+                                    <span class="label">Location:</span>
+                                    <span class="value">Kozhikode, Kerala</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Staff:</span>
+                                    <span class="value">22 Medical Staff</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Patients Today:</span>
+                                    <span class="value">134</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Last Updated:</span>
+                                    <span class="value">Maintenance</span>
+                                </div>
+                            </div>
+                            <div class="center-actions">
+                                <button class="btn btn-sm btn-outline">View Details</button>
+                                <button class="btn btn-sm btn-primary">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-content" id="center-reports-page">
+                <div class="page-header">
+                    <h2>Center Reports</h2>
+                    <p>View and generate reports for health centers</p>
+                </div>
+                <div class="page-content-body">
+                    <p>Center reports content will be implemented here...</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="center-performance-page">
+                <div class="page-header">
+                    <h2>Center Performance</h2>
+                    <p>Monitor performance metrics for health centers</p>
+                </div>
+                <div class="page-content-body">
+                    <p>Center performance content will be implemented here...</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="worker-statistics-page">
+                <div class="page-header">
+                    <h2>Worker Statistics</h2>
+                    <p>View comprehensive statistics about migrant workers</p>
+                </div>
+                <div class="page-content-body">
+                    <p>Worker statistics content will be implemented here...</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="worker-reports-page">
+                <div class="page-header">
+                    <h2>Worker Reports</h2>
+                    <p>Generate and view reports about migrant workers</p>
+                </div>
+                <div class="page-content-body">
+                    <p>Worker reports content will be implemented here...</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="health-screening-page">
+                <div class="page-header">
+                    <h2>Health Screening</h2>
+                    <p>Manage health screening processes and results</p>
+                </div>
+                <div class="page-content-body">
+                    <p>Health screening content will be implemented here...</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="comprehensive-reports-page">
+                <div class="page-header">
+                    <h2>Comprehensive Reports</h2>
+                    <p>Generate comprehensive system reports</p>
+                </div>
+                <div class="page-content-body">
+                    <p>Comprehensive reports content will be implemented here...</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="data-analytics-page">
+                <div class="page-header">
+                    <h2>Data Analytics</h2>
+                    <p>Advanced analytics and data insights</p>
+                </div>
+                <div class="page-content-body">
+                    <p>Data analytics content will be implemented here...</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="export-data-page">
+                <div class="page-header">
+                    <h2>Export Data</h2>
+                    <p>Export system data in various formats</p>
+                </div>
+                <div class="page-content-body">
+                    <p>Export data content will be implemented here...</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="audit-logs-page">
+                <div class="page-header">
+                    <h2>Audit Logs</h2>
+                    <p>View system audit logs and activity history</p>
+                </div>
+                <div class="page-content-body">
+                    <p>Audit logs content will be implemented here...</p>
+                </div>
+            </div>
+
+            <div class="page-content" id="backup-restore-page">
+                <div class="page-header">
+                    <h2>Backup & Restore</h2>
+                    <p>Manage system backups and restore operations</p>
+                </div>
+                <div class="page-content-body">
+                    <p>Backup and restore content will be implemented here...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Modal -->
+    <div class="modal" id="notificationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Notifications</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="notification-list">
+                    <div class="notification-item">
+                        <div class="notification-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-title">System Update Available</div>
+                            <div class="notification-message">New version 2.1.0 is ready for installation</div>
+                            <div class="notification-time">2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-title">High Server Load</div>
+                            <div class="notification-message">Server CPU usage is at 85%</div>
+                            <div class="notification-time">4 hours ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div class="modal" id="userProfileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>User Profile</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-info">
+                    <div class="profile-avatar-large">
+                        <img src="../assets/hospital_img.jpg" alt="Admin">
+                    </div>
+                    <div class="profile-details">
+                        <h4>System Administrator</h4>
+                        <p>admin@sehat.gov.in</p>
+                        <p>Last login: 2 hours ago</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-dashboard-new.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kerala Migrant Health Records — Login</title>
+    <link href="login.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header" role="banner" aria-label="Site header">
+      <div class="brand" aria-hidden="false">
+        <div class="title-block" role="heading" aria-level="1">
+          <h1>Kerala Migrant Health Records</h1>
+          <p>Digital Health Management for Migrant Workers</p>
+        </div>
+      </div>
+
+      <!-- language pill -->
+      <div class="lang-select">
+        <label for="language" class="sr-only">Select Language</label>
+        <select id="language" name="language">
+          <option value="en" selected>English</option>
+          <option value="ml">മലയാളം</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ta">தமிழ்</option>
+          <option value="bn">বাংলা</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Card -->
+    <main class="card" role="main">
+      <!-- tabs -->
+      <nav class="tabs" role="tablist" aria-label="Login or register">
+        <button
+          id="tabLogin"
+          class="active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="loginPanel"
+        >
+          Login
+        </button>
+        <button
+          id="tabRegister"
+          role="tab"
+          aria-selected="false"
+          aria-controls="registerPanel"
+        >
+          Register
+        </button>
+      </nav>
+
+      <section class="form-area">
+        <!-- LOGIN -->
+        <form id="loginPanel" aria-hidden="false" style="display: block">
+          <div class="heading">
+            <h2>Welcome Back</h2>
+            <p>Access your health records securely</p>
+          </div>
+
+          <div class="field">
+            <label for="roleLogin">Select Your Role</label>
+            <select id="roleLogin" aria-label="Select role">
+              <option>Choose your role</option>
+              <option>Worker</option>
+              <option>Health Center</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="userId">Email or Health Center ID</label>
+            <input
+              id="userId"
+              type="text"
+              placeholder="Enter your email or health center ID"
+            />
+          </div>
+
+          <div class="field">
+            <label for="pwd">Password</label>
+            <input id="pwd" type="password" placeholder="Enter your password" />
+          </div>
+
+          <button type="button" class="btn primary" id="loginBtn">
+            Access Health Records
+          </button>
+
+          <p class="small-note">Secure • Confidential • SDG Compliant</p>
+        </form>
+
+        <!-- REGISTER -->
+        <form id="registerPanel" style="display: none">
+          <h2 class="regHead">Join Kerala Health</h2>
+          <p class="regHead2">Create your digital health record account</p>
+
+          <div class="field">
+            <label>Select Your Role</label>
+            <select>
+              <option>Choose your role</option>
+              <option>Worker</option>
+              <option>Health Center</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label>First Name</label>
+              <input type="text" placeholder="First name" />
+            </div>
+            <div class="field">
+              <label>Last Name</label>
+              <input type="text" placeholder="Last name" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" />
+          </div>
+          <div class="field">
+            <label>Date of birth</label>
+            <input type="datetime-local" placeholder="00-00-0000" />
+          </div>
+          <div class="field">
+            <label>Gender</label>
+            <input type="text" placeholder="Male/Female/Other" />
+          </div>
+          <div class="field">
+            <label>Blood Group</label>
+            <input type="text" placeholder="A+/A-/B+/B-/AB+/AB-/O+/O-" />
+          </div>
+          <div class="field">
+            <label>Occupation</label>
+            <input type="text" placeholder="occupation" />
+          </div>
+
+          <div class="field phone-field">
+            <label for="phone">Phone Number</label>
+            <div class="phone-input">
+              <span class="prefix">+91</span>
+              <input type="text" id="phone" placeholder="XXXXX XXXXX" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Create Password</label>
+            <input type="password" placeholder="Create a secure password" />
+          </div>
+
+          <button type="submit" class="btn primary">
+            Create Health Account
+          </button>
+          <p class="small-note">Secure • Confidential • SDG Compliant</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div>Kerala State Health Department</div>
+      <div style="font-size: 12px; opacity: 0.85; margin-top: 6px">
+        Promoting equitable healthcare access for all workers
+      </div>
+    </footer>
+
+    <script src="login.js"></script>
+  </body>
+</html>
